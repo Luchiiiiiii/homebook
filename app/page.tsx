@@ -1,6 +1,8 @@
 import { Corinthia } from "next/font/google";
 import Image from "next/image";
 import { Bell, Menu } from "lucide-react";
+import FridgeDoor from "@/components/FridgeDoor";
+import PantryDoor from "@/components/PantryDoor";
 
 const corinthia = Corinthia({
   weight: "700",
@@ -43,26 +45,11 @@ export default function HomePage() {
 
       {/* Two stacked rectangles: Fridge & Pantry */}
       <section className="space-y-4">
-        <div className="mx-auto mt-6 flex justify-center">
-          <Image
-            src="/closed-fridge.png"
-            alt="Closed pink retro fridge"
-            loading="eager"
-            width={280}
-            height={380}
-            className="h-auto w-64 animate-pantry-breathe"
-            priority/>
-        </div>
+        <FridgeDoor/>
 
-        <div className="mx-auto mt-6 flex justify-center">
-          <Image
-            src="/closed-pantry.png"
-            alt="Closed vintage pantry"
-            width={380}
-            height={480}
-            className="h-auto w-80 animate-pantry-breathe"/>
-        </div>
-
+        <PantryDoor/>
+        
+        
       </section>
 
       
