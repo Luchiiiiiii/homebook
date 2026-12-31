@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import Image from "next/image";
 
@@ -8,11 +8,23 @@ export default function FridgeDoor() {
   const [isOpen, setIsOpen] = useState(false);
   const router = useRouter();
 
+  useEffect(() => {
+    const reset = () => setIsOpen(false);
+    window.addEventListener("pageshow", reset);
+    const onVisibility = () => {
+      if (document.visibilityState === "visible") setIsOpen(false);
+    };
+    document.addEventListener("visibilitychange", onVisibility);
+    return () => {
+      window.removeEventListener("pageshow", reset);
+      document.removeEventListener("visibilitychange", onVisibility);
+    };
+  }, []);
+
   const handleOpen = () => {
-    if (isOpen) return; // prevent double-taps
+    if (isOpen) return;
     setIsOpen(true);
 
-    // Wait 550ms so the user sees the open fridge, then navigate
     setTimeout(() => {
       router.push("/fridge");
     }, 300);
@@ -23,7 +35,7 @@ export default function FridgeDoor() {
       type="button"
       onClick={handleOpen}
       aria-label="Open fridge"
-      className="mx-auto mt-6 flex w-fit justify-center cursor-pointer transition-transform duration-300"
+      className="mx-auto mt-6 flex w-fit cursor-pointer justify-center transition-transform duration-300"
     >
       <Image
         src={isOpen ? "/opened-fridge.png" : "/closed-fridge.png"}
