@@ -1,19 +1,28 @@
 "use client";
 
-import { useState } from "react";
-import { useRouter } from "next/navigation";
+import { useEffect, useRef, useState } from "react";
+import { usePathname, useRouter } from "next/navigation";
 import Image from "next/image";
 
 export default function CloseFridgeDoor() {
   const [isClosing, setIsClosing] = useState(false);
   const router = useRouter();
+  const pathname = usePathname();
+  const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  useEffect(() => {
+    setIsClosing(false);
+    return () => {
+      if (timerRef.current) clearTimeout(timerRef.current);
+    };
+  }, [pathname]);
 
   const handleClose = () => {
-    if (isClosing) return; // prevent double-taps
+    if (isClosing) return;
     setIsClosing(true);
 
-    setTimeout(() => {
-      router.push("/?closing=1");
+    timerRef.current = setTimeout(() => {
+      router.push("/");
     }, 550);
   };
 
@@ -22,7 +31,7 @@ export default function CloseFridgeDoor() {
       type="button"
       onClick={handleClose}
       aria-label="Close fridge"
-      className="mx-auto mt-6 flex w-fit cursor-pointer justify-center transition-transform duration-300"
+      className="mx-auto flex w-fit cursor-pointer justify-center transition-transform duration-300"
     >
       <Image
         src={isClosing ? "/closed-fridge.png" : "/opened-fridge.png"}
@@ -30,7 +39,7 @@ export default function CloseFridgeDoor() {
         width={380}
         height={480}
         priority
-        className={`h-auto w-64 transition-all duration-300 ${
+        className={`h-auto w-14 transition-all duration-300 ${
           isClosing ? "scale-95" : "animate-pantry-breathe"
         }`}
       />

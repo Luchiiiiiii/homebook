@@ -26,11 +26,11 @@ export default function FridgeBoard() {
 
   return (
     <div className="mx-auto mt-5 w-full max-w-md space-y-4">
-      {/* Filter bar */}
+      {/* Translucent pink glass filter bar */}
       <div
         role="tablist"
         aria-label="Filter fridge items by state"
-        className="flex items-center justify-center gap-1 rounded-full border-2 border-pink-300 bg-pink-100/85 p-1.5 backdrop-blur-xs"
+        className="flex items-center justify-center gap-1 rounded-full border border-white/45 bg-[#db869e]/35 p-1.5 shadow-[inset_0_1px_1px_rgba(255,255,255,0.5),0_6px_18px_rgba(95,35,55,0.12)] backdrop-blur-md"
       >
         {FILTERS.map((opt) => {
           const active = filter === opt.value;
@@ -41,10 +41,10 @@ export default function FridgeBoard() {
               role="tab"
               aria-selected={active}
               onClick={() => setFilter(opt.value)}
-              className={`flex-1 rounded-full py-1.5 text-xs font-semibold transition ${
+              className={`flex-1 rounded-full py-1.5 text-xs font-medium tracking-wide transition ${
                 active
-                  ? "bg-pink-950 text-[#fff7ee] shadow-xs"
-                  : "text-pink-950/80 hover:bg-pink-200/70"
+                  ? "bg-white/75 text-[#8a3c56] shadow-xs"
+                  : "text-white drop-shadow-[0_1px_1px_rgba(95,35,55,0.3)] hover:bg-white/20"
               }`}
             >
               {opt.label}
@@ -53,7 +53,7 @@ export default function FridgeBoard() {
         })}
       </div>
 
-      {/* Shelves stay mounted; non-matching items dim */}
+      {/* Stacked translucent pink glass shelves */}
       {SHELF_META.map((shelf) => {
         const shelfItems = INITIAL_FRIDGE_ITEMS.filter(
           (item) => item.shelf === shelf.id
@@ -62,23 +62,23 @@ export default function FridgeBoard() {
         return (
           <section
             key={shelf.id}
-            className="rounded-3xl border-2 border-pink-300/90 bg-pink-100/75 p-3.5 shadow-sm backdrop-blur-md"
+            className="rounded-[28px] border border-white/40 bg-[#db869e]/38 p-3.5 shadow-[inset_0_1px_1px_rgba(255,255,255,0.45),0_8px_24px_rgba(95,35,55,0.12)] backdrop-blur-md"
           >
-            <div className="mb-3 flex items-baseline justify-between border-b border-pink-300/80 pb-2">
+            <div className="mb-3 flex items-baseline justify-between border-b border-white/30 pb-2.5">
               <div>
-                <h2 className="text-sm font-bold text-pink-950">
+                <h2 className="text-sm font-semibold tracking-wide text-white drop-shadow-[0_1px_1px_rgba(95,35,55,0.3)]">
                   {shelf.title}
                 </h2>
-                <p className="text-[11px] text-pink-900/70">{shelf.subtitle}</p>
+                <p className="text-[11px] text-white/90">{shelf.subtitle}</p>
               </div>
-              <span className="rounded-full bg-[#fff7ee] px-2.5 py-0.5 text-[11px] font-semibold text-pink-950">
+              <span className="rounded-full border border-white/40 bg-white/20 px-2.5 py-0.5 text-[11px] font-medium text-white backdrop-blur-sm">
                 {shelfItems.filter((i) => isMatch(i.state)).length}/
                 {shelfItems.length}
               </span>
             </div>
 
             {shelfItems.length === 0 ? (
-              <div className="rounded-2xl border-2 border-dashed border-pink-300 bg-[#fff7ee]/60 py-6 text-center text-xs text-pink-900/70">
+              <div className="rounded-2xl border border-dashed border-white/45 bg-white/15 py-6 text-center text-xs text-white/90">
                 Empty shelf — add your first item
               </div>
             ) : (

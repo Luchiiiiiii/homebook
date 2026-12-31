@@ -43,9 +43,9 @@ export default function FridgeItemCard({ item, dimmed }: FridgeItemCardProps) {
 
   return (
     <article
-      className={`rounded-2xl border-2 border-pink-950/15 bg-[#fff7ee]/95 p-3 shadow-[2px_2px_0px_rgba(131,24,67,0.18)] transition duration-200 ${
-        dimmed ? "pointer-events-none opacity-35 grayscale" : "opacity-100"
-      }`}
+      className={`rounded-[20px] border border-white/35 bg-white/25 p-3 shadow-[inset_0_1px_0_rgba(255,255,255,0.4)] transition duration-200 ${
+  dimmed ? "pointer-events-none opacity-35" : "opacity-100"
+}`}
     >
       <div className="flex items-start gap-2.5">
         {item.photoUrl ? (
@@ -85,3 +85,5 @@ export default function FridgeItemCard({ item, dimmed }: FridgeItemCardProps) {
     </article>
   );
 }
+
+
